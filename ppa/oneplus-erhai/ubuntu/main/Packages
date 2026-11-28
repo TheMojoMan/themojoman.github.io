@@ -116,6 +116,42 @@ Description: erhai Mesa development build (meta package)
  the erhai Mesa build does not exist yet, instead of silently falling back to
  stock Ubuntu Mesa (which cannot drive the Adreno 830).
 
+Package: mesa-devel
+Version: 27.0.0~devel.git234733.g8df830aa844-1erhai2
+Architecture: all
+Maintainer: TheMojoMan <themojoman@gmx.net>
+Installed-Size: 24
+Depends: libgbm1 (>= 27.0.0~devel.git234733.g8df830aa844-1erhai1), mesa-libgallium (>= 27.0.0~devel.git234733.g8df830aa844-1erhai1), libgl1-mesa-dri (>= 27.0.0~devel.git234733.g8df830aa844-1erhai1), libglx-mesa0 (>= 27.0.0~devel.git234733.g8df830aa844-1erhai1), libegl-mesa0 (>= 27.0.0~devel.git234733.g8df830aa844-1erhai1), mesa-vulkan-drivers (>= 27.0.0~devel.git234733.g8df830aa844-1erhai1)
+Filename: ./mesa-devel_27.0.0~devel.git234733.g8df830aa844-1erhai2_all.deb
+Size: 5156
+MD5sum: 637a2a22b20585330b1cc5e1655a8483
+SHA1: af96de3f468750177ae5b8dc82d02b0ba932e377
+SHA256: 5c3bdcb30d64106143b26792a2d32ef5cf4c7fa8b582adf9b1747f9fc0d741e3
+Section: metapackages
+Priority: optional
+Multi-Arch: foreign
+Description: erhai Mesa development build (meta package)
+ One name that pulls in the erhai Mesa /usr replacement -- the six
+ Ubuntu-named packages libgbm1, mesa-libgallium, libgl1-mesa-dri,
+ libglx-mesa0, libegl-mesa0 and mesa-vulkan-drivers rebuilt from mesa git
+ for the Adreno 830 in the OnePlus Pad 3 (erhai).
+ .
+ Removal is the rollback: on Ubuntu 26.10 the postrm downgrades those six
+ back to the versions Ubuntu's archive offers (a few seconds later, from a
+ transient systemd unit, because apt holds the dpkg lock during removal)
+ and prints the re-login note.  On 26.04, where the stock Mesa cannot drive
+ the Adreno 830, the automatic rollback refuses; the helper
+ /usr/local/sbin/erhai-mesa-devel-restore.sh does the same job by hand, with
+ --force on a release other than 26.10.
+ .
+ The six packages keep Ubuntu's names on purpose: libglx0/libegl1 hard-depend
+ on them and their runtime siblings are pinned with exact "=" versions, so a
+ differently named package could never take over those dependencies.  This
+ meta package gives that set a single, release-independent name: it lives in
+ the main suite and its version floor refuses the install on a release where
+ the erhai Mesa build does not exist yet, instead of silently falling back to
+ stock Ubuntu Mesa (which cannot drive the Adreno 830).
+
 Package: oneplus-erhai-audio
 Version: 1.5
 Architecture: all
