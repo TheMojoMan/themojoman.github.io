@@ -2,15 +2,15 @@ Origin: TheMojoMan Xiaomi-nabu PPA
 Label: TheMojoMan Xiaomi-nabu PPA
 Suite: main
 Codename: main
-Date: Sun, 29 Nov 2026 06:06:08 +0000
+Date: Mon, 30 Nov 2026 18:45:29 +0000
 Architectures: arm64
 Description: Unofficial PPA for Xiaomi Pad 5 (nabu)
 MD5Sum:
  c5738a5bfebb38dafba10bba96a9e4ef 1729 Packages
- aeeef628490265ad7584ca370c194fb9 788 Packages.gz
+ c21195d1cb11c3d728d7e1bb57cfd65c 788 Packages.gz
 SHA1:
  442dce89adb93608ae1faf4fb4afdbaa9c25bc25 1729 Packages
- 6da703a7893afb7856446655278da035d8e4f175 788 Packages.gz
+ 564372b9cfaa550260fe6ff21042ec507a7d8fcf 788 Packages.gz
 SHA256:
  8ee00379d5854eca25f868f2ae01ffe95785a20e4a66a1b06306364da1c2a468 1729 Packages
- b0fd2e91feaa16dca1440a462eda1959a78fdef554f8ad792444fe29c9ca2f4a 788 Packages.gz
+ 280dd1f1dc780ad3691efddc58e8223f42d1c960ce89ae0e86b4fea44e2c25f7 788 Packages.gz

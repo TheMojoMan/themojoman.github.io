@@ -2,15 +2,15 @@ Origin: TheMojoMan OnePlus Pad 3 (erhai) PPA
 Label: TheMojoMan OnePlus Pad 3 (erhai) PPA
 Suite: resolute
 Codename: resolute
-Date: Sun, 29 Nov 2026 06:06:07 +0000
+Date: Mon, 30 Nov 2026 18:45:28 +0000
 Architectures: arm64
 Description: Unofficial PPA for OnePlus Pad 3 (erhai)
 MD5Sum:
  631313502aac82f60560857515259f12 36893 Packages
- 2304332eeb19e3a27d660e7d0d99a046 10986 Packages.gz
+ b1625618df985561b9235524d983a95e 10986 Packages.gz
 SHA1:
  af686aa6b6dbf8baca27c6e2111b4c59d474afbe 36893 Packages
- a0ea3f7cd2b833f188d12fff7956896ce307c4b5 10986 Packages.gz
+ 500ebe0c551dc2ce90ff2bbb7904294fbc0aa190 10986 Packages.gz
 SHA256:
  560d829abb74a2ee24d9362f3f489c4ad8601cfe42d3efbad2f8a2ed8d2805fa 36893 Packages
- 6458a9ad044be9bd3d55a61b086a7e2e6d6529feeb6340db06491e12c1026913 10986 Packages.gz
+ b4617e9bac388c111c9910cdf4ba17ebd22fd09fc7811fb903fa02112dcec4cf 10986 Packages.gz
