@@ -389,6 +389,60 @@ Description: Camera bring-up for the OnePlus Pad 3 (erhai)
  prefix and strips the debug info, and refuses to pack a binary that still
  contains the build directory.  No functional change.
 
+Package: oneplus-erhai-camera
+Version: 1.5
+Architecture: arm64
+Maintainer: TheMojoMan <themojoman@gmx.net>
+Depends: i2c-tools, libgtk-4-1, libswscale9, gstreamer1.0-libcamera, gstreamer1.0-gtk4, gstreamer1.0-plugins-base
+Recommends: gnome-shell
+Filename: ./oneplus-erhai-camera_1.5_arm64.deb
+Size: 167474
+MD5sum: 7eb5bb2af3209758dd13cb34b3a6f601
+SHA1: 2853f4ff4d4b266d3c31ebfc3b61b0a25327edff
+SHA256: b2295a2c7b83f1376d95946cbbfca0627cb178fd21ea100b97e1d3180ef7707a
+Section: utils
+Priority: optional
+Description: Camera bring-up for the OnePlus Pad 3 (erhai)
+ Arms the CCI CSR and both camera sensors at boot (erhai-cam-arm.service +
+ erhai-cam-arm.sh) and ships the manual VCM focus / exposure helpers for the
+ SC1320CS rear camera (i2c-10 slaves 0x0c / 0x36).  Also ships
+ erhai-autofocus, a GTK4/GStreamer contrast-autofocus prototype that drives
+ the kernel cn3927 lens subdev (V4L2_CID_FOCUS_ABSOLUTE) with a Tenengrad
+ sharpness scan; run it with the Snapshot preview closed.
+ The erhai-cam-focus@erhai.local GNOME Shell extension is RETIRED (1.3 removes
+ it): ErhaiCam (oneplus-erhai-erhaicam >= 1.5) owns focus AND exposure
+ natively — an AE button (auto exposure on the NPU) and an AF button (auto
+ focus on the NPU), each with a vertical manual slider when turned off.  The
+ i2c helper scripts stay as manual CLI tools.
+ VCM writes are granted to the desktop user via the included udev uaccess
+ rules (CCI adapter + lens subdev); requires the kernel cn3927 module.
+ 1.5 ADDS THE BROWSER WEBCAM.  A relay (usr/local/lib/erhai/v4l2-relay) runs
+ libcamerasrc, converts the frame and serves two real V4L2 devices through
+ v4l2loopback: "Erhai Front Camera" (/dev/video10) and "Erhai Back Camera"
+ (/dev/video11), each opened only while an application uses it.  Brave,
+ Chromium and Firefox enumerate both and can switch between them on a site.
+ The relay owns AE and the rear-lens AF through the shared erhai-cam-core
+ (a fast sweep at the sensor's base frame), and the modprobe options keep
+ both loopbacks capture-only (exclusive_caps=1,1).  A udev rule hides the
+ raw CAMSS nodes from camera enumerators.  v4l2loopback 0.15.4 for the 7.3.6
+ line is included (source under /src).
+ .
+ 1.5 KEEPS THE CCI RESIDENT.  The CCI's 1 s runtime autosuspend gates the
+ CAMSS clock and killed every camera stream after ~20 frames.  The included
+ add|bind udev rule and erhai-cci-resident.service write power/control=on at
+ boot (and after a driver rebind).
+ .
+ 1.4-test-01: erhai-cam-arm parked the CCI controller
+ (ac7b000.cci power/control=auto) to save the idle power domain.  1.5
+ reverses that: its 1 s autosuspend gates the CAMSS clock and killed every
+ stream after ~20 frames, so the arm script writes `on` after its rebind and
+ erhai-cci-resident.service keeps it there (ERHAI_CCI_PIN=0 opts out).
+ 1.4: the shipped erhai-autofocus is no longer a -g binary.  The DWARF of 1.3
+ (and earlier) carried this pad's absolute build paths (the workspace tree and
+ its tmp/gst-dev include dirs) into a public .deb; the builder now maps the
+ prefix and strips the debug info, and refuses to pack a binary that still
+ contains the build directory.  No functional change.
+
 Package: oneplus-erhai-desktop
 Version: 2.32
 Architecture: all
@@ -4740,6 +4794,148 @@ Description: ErhaiCam — standalone camera app for the OnePlus Pad 3 (erhai)
  is retired: the app owns both loops natively now (oneplus-erhai-camera 1.3
  no longer ships it).
 
+Package: oneplus-erhai-erhaicam
+Version: 2.12
+Architecture: arm64
+Maintainer: TheMojoMan <themojoman@gmx.net>
+Depends: libgtk-4-1, libgdk-pixbuf-2.0-0, gstreamer1.0-libcamera, gstreamer1.0-gtk4, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good, gstreamer1.0-plugins-bad, gstreamer1.0-pipewire
+Recommends: iio-sensor-proxy
+Breaks: oneplus-erhai-cam (<< 1.3)
+Replaces: oneplus-erhai-cam (<< 1.3)
+Provides: oneplus-erhai-cam
+Filename: ./oneplus-erhai-erhaicam_2.12_arm64.deb
+Size: 121344
+MD5sum: e3628da28e7296be1e5a78d647d5bfed
+SHA1: e43adf8aceac41f948f2bd848fb8ea4905748e6f
+SHA256: 638fec17d98992fc22ab5a4360b6c6a0b39c95da01a6bcaa7f49d298609e0d89
+Section: graphics
+Priority: optional
+Description: ErhaiCam — standalone camera app for the OnePlus Pad 3 (erhai)
+ GTK4/GStreamer camera app with autofocus and auto-exposure.  The per-frame
+ image analysis (Tenengrad focus metric + luminance statistics) runs inside the
+ app on a 320x240 grey frame sampled out of the preview — no NPU, no python
+ helper, no onnxruntime.  The AF sweep drives the kernel
+ cn3927 lens subdev (V4L2_CID_FOCUS_ABSOLUTE, tap-to-focus, refocus on
+ sharpness drop); AE is a log-domain controller on the SC1320CS integration
+ time written straight to the sensor register 0x3e00 (BOTH cameras since 2.8 —
+ the rear SC1320CS and the front SC820CS).  AE (top left) and AF (top right)
+ buttons toggle the automatics; turning one off reveals the matching fader
+ below the button for manual focus (VCM, 0..1023) or exposure (sensor lines,
+ 1..6396 rear / 1..3120 front) — the faders stretch with the window and stop
+ 50 px above its bottom edge.
+ .
+ 2.12 READS THE FRONT SENSOR HONESTLY.  The sc820cs driver now programs
+ 0x3221=0x66 (V-flip + H-mirror), the value Android streams and the rear
+ SC1320CS already used.  0x60 left the H-mirror off, which this module reads
+ out mirrored: front photos and video came out reversed.  The app's preview
+ flip is gone with it — preview, capture and recording now all show the same
+ un-mirrored frame, and the front preview stays text-readable.  This needs
+ the 7.3.6-sm8750-themojoman+b6 kernel (or later); with the older 0x60
+ driver the preview is mirrored.
+ .
+ A RECORDING GETS A STEADY PICTURE: AE IS FROZEN.  While a take runs the
+ exposure loop no longer writes the sensor — neither the exposure register nor
+ the low-light frame length.  Every correction used to land as a brightness step
+ inside the video, and a frame-length change also moved the frame rate
+ mid-take.  The exposure is held at the value the preview had settled on, AE
+ resumes on Stop, and the manual exposure fader still works during a take.  The
+ journal says "recording: AE frozen at exposure N lines".
+ .
+ THE ANALYZER NEEDS NO NPU.  Until now the four AF/AE statistics were produced
+ by an ONNX graph on the Hexagon NPU through ONNX Runtime's QNN execution
+ provider and a python helper (erhai-npu-analyze.py), with a CPU
+ implementation as the fallback.  Measured on the real model that path cost
+ 0.72 ms per 320x240 frame against 0.17-0.55 ms for the CPU, and the runtime
+ (~256 MB) came from the user's ~/.local, so a fresh account silently lost it.
+ The maths now lives in the app: same metric, same numbers, always available,
+ and the python helper, the .onnx model and the onnxruntime dependency are
+ gone.  A 320x240-sample pass per analysed frame is also why the AF/AE loops
+ got no cheaper with a "smaller image" — the frame COUNT was the cost.
+ .
+ 2.9 MAKES LOW LIGHT USABLE — a frame-length (VTS) ladder in the AE.  A
+ sensor's integration time can never exceed its FRAME LENGTH, and the mode table
+ fixes that at 3128 lines (front SC820CS) / 6404 (rear SC1320CS): so in a dim
+ room the front camera was simply out of light (measured: luma 43, signal band
+ 18 of 255) and NO setting of the software ISP could help (its AGC is inert on
+ these sensors — libcamera has no CameraSensorHelper for either — and every
+ option set measured identical).  Lengthening the frame is the one lever that
+ works: `0x320e/0x320f` 3128 -> 6240 gave luma 43.4 -> 48.7 and band 17.9 ->
+ 24.3 (real light, contrast intact) for a 7.5 fps preview instead of 15.  The AE
+ now doubles the frame (up to 4x) when the exposure is at its ceiling and the
+ scene is still dark, moves the exposure to the new ceiling, and halves it back
+ towards the mode table's length once the scene brightens — so a bright room
+ keeps full frame rate.  `--no-ae` and manual exposure never touch the frame.
+ .
+ 2.8 OWNED THE CAMERAS' EXPOSURE REGISTERS; the ISP tuning below follows.  Measured on two photos taken 13 s
+ apart: the picture's black floor rose 10 -> 42 (out of 255) while the
+ highlights barely moved and its colour temperature was unchanged — a fog, not
+ a colour cast.  Cause: this pad's software ISP has NO exposure model for
+ either sensor (libcamera: "Failed to create camera sensor helper") and the
+ kernel's exposure/gain controls are no-ops on both, so in a dark scene the
+ ISP's AGC could only brighten the picture in SOFTWARE, and its digital gain
+ multiplies the black level until the frame washes out.  The app now owns BOTH
+ sensors' exposure registers (so the ISP's AE cannot fight it and the front is
+ no longer left entirely to it — the front has no AE of its own), and
+ libcamera's gamma and saturation are pinned by default so its luminance-
+ dependent `Adjust` compensation cannot re-curve the picture (gamma 2.2,
+ saturation 1.0 = the pinned default).  Escape hatches: ERHAI_CAM_ISP=none
+ restores the old behaviour (or `=raw`/`=off`/`=isp`), `=default`/`=on`/`=pins`
+ is the default, `=lowlight` adds `ae-enable=false` (no ISP gain stage at all —
+ darkest but never washed out), and any `key=value,…` is a complete override;
+ ~/.config/erhai/erhaicam.conf `[isp] key=value` lines are appended to the
+ default.
+ .
+ Also: photo capture into ~/Pictures/ErhaiCam, video recording, front/rear
+ camera switching (front streams once its Phase-B driver work lands) and
+ accelerometer orientation handling (upright preview + upright snapshots).
+ .
+ Video recording (1.6) is H.264 + AAC in MP4 through the hardware encoder
+ (v4l2h264enc / Iris, which only takes NV12 — the previous I420 request failed
+ its link and silently fell back to software VP8), with a VP8/Opus WebM
+ fallback.  The note button at the bottom right of the shutter bar picks the
+ soundtrack: "No audio" (silent video, the default) or "Microphone" — the
+ PipeWire default source (the pad's Internal Mics), captured as a second branch
+ of the same pipeline so the muxer keeps picture and sound in sync.  The
+ choice applies from the next recording on.
+ .
+ RESOLUTION (2.4, default changed in 2.5): the button in the bottom-LEFT corner
+ shows the stream size and opens a menu to choose it.  One stream feeds preview,
+ video and photos, so the choice sets all three.  Each camera has its OWN list
+ and its own remembered choice — switching camera switches the menu.  Default
+ for BOTH cameras: 1920x1080 (Full HD).
+   back  — 4152x3120 (sensor native), 3840x2160 (4K UHD), 3200x2400 (8 MP),
+           2560x1920, 1920x1080 (Full HD, the default), 1280x720, 640x480
+   front — 3200x2400 (8 MP), 2560x1920, 1920x1080 (Full HD, the default),
+           1600x1200, 1280x960, 640x480
+ (the front sensor's bare native 3264x2448 does NOT negotiate on this hardware;
+ 3200x2400 is its largest usable size).  The size is asked of the software ISP,
+ so it is scaled before the colour conversion.  Both choices persist in
+ ~/.config/erhai/erhaicam.conf, and the picker is locked while a recording runs
+ (a new stream would end the take).  A scripted run can force a size with
+ --res WxH or ERHAI_CAM_RES=WxH.
+ .
+ 1.7 fixes the resulting timestamps: the camera's frames carry the PREVIEW
+ pipeline's time base while the microphone starts at its own zero, so a
+ recording made a while after launch came out with a lead-in of nothing (black
+ picture, wrong duration) before the video began.  Each recording now re-bases
+ its frames onto the first one recorded, so picture and sound start together.
+ .
+ PRIVACY: the microphone is opened ONLY while a recording runs (from pressing
+ Record until Stop, or a headless --record run) and is closed again afterwards.
+ No capture stream is ever left running in the background, and the cold start
+ of the pad's capture path is handled by trimming the silent head of the track
+ instead of by keeping the mic awake (owner decision, 2026-10-20).
+ .
+ This package takes over the renamed oneplus-erhai-cam (<= 1.2, the same app):
+ it Provides that name, and Replaces/Breaks the old versions so an installed
+ oneplus-erhai-cam upgrades here and its files (usr/bin/erhai-cam, the desktop
+ file, the shipped source) change hands cleanly.  The oneplus-erhai-cam 1.3
+ package is an empty transitional package that Depends on this one.
+ .
+ The manual-focus/exposure GNOME Shell extension (erhai-cam-focus@erhai.local)
+ is retired: the app owns both loops natively now (oneplus-erhai-camera 1.3
+ no longer ships it).
+
 Package: oneplus-erhai-fastrpc
 Version: 0.3
 Architecture: arm64
@@ -5136,6 +5332,28 @@ Size: 27830592
 MD5sum: 4ee27d13617b2360c50fe9a5be0d153e
 SHA1: e567e6280a8428f267b3ef55f8275672748f61a2
 SHA256: f444c34292422d2e46aa2477b684a87dd8614a4599f71cd9c2a03876f66dd145
+Section: kernel
+Priority: optional
+Description: Kernel and modules for the OnePlus Pad 3 (erhai, SM8750)
+ Mainline Linux 7.3.0 with the erhai port on top: dual-DSI 4-DSC
+ display for the XN242 panel, Adreno 830 (gen8_0_1), AudioReach speakers,
+ USB-C DisplayPort altmode and OTG host, WCN7880 Bluetooth, charging, the
+ NT36536 touchscreen, the cameras and the iris3 video codec.
+ .
+ The postinst builds a Unified Kernel Image from vmlinuz + erhai.dtb with ukify
+ and installs it into EFI/ubuntu on the ESP, where rEFInd finds it.
+
+Package: oneplus-erhai-linux-7.3
+Version: 7.3.6-sm8750-themojoman+b6
+Architecture: arm64
+Maintainer: TheMojoMan <themojoman@gmx.net>
+Depends: systemd-ukify, systemd-boot-efi, util-linux, coreutils, mount, kmod
+Recommends: oneplus-erhai-firmware
+Filename: ./oneplus-erhai-linux-7.3_7.3.6-sm8750-themojoman+b6_arm64.deb
+Size: 27830796
+MD5sum: 4b9f263307eb6bd180247b651344fd1c
+SHA1: da74d464cacc8db3c70dfb4a5707635710c3fccb
+SHA256: 7d39510fdeb82b54cc9fc9dacc589430f93b68de29606168143a397f554bbc1d
 Section: kernel
 Priority: optional
 Description: Kernel and modules for the OnePlus Pad 3 (erhai, SM8750)
