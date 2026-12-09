@@ -5,31 +5,31 @@ Origin: TheMojoMan OnePlus Pad 3 (erhai) PPA
 Label: TheMojoMan OnePlus Pad 3 (erhai) PPA
 Suite: stonking
 Codename: stonking
-Date: Tue, 08 Dec 2026 21:08:44 +0000
+Date: Wed, 09 Dec 2026 08:17:14 +0000
 Architectures: arm64
 Description: Unofficial PPA for OnePlus Pad 3 (erhai)
 MD5Sum:
  a29365c35e73260710a0ed884a49b8a3 17225 Packages
- c5c165dce2b00a6baf4f47af9ad9a89d 4532 Packages.gz
+ 72d14d8930feb181e1b98d0e8f6651a6 4532 Packages.gz
 SHA1:
  dfe86e77847916b21ea01cb5f39c80b7ab7a0f09 17225 Packages
- 6c8e9b1792ae5ef1eb1f396cd1dc0ee8a81c6aa9 4532 Packages.gz
+ f94e04691bd1b2f947e5558e8c9a0c4a92ba152f 4532 Packages.gz
 SHA256:
  49702a7114e195f75f1d2b46c6ce9c2c52adcf8d63c0af2e3804c2a5b2915783 17225 Packages
- f18cac04b4df3d50fe26435c1f494c2dbdfb59a6b66ac84d7f8e82839eba9a67 4532 Packages.gz
+ 84d2c97f351eeabdf9e28cc5d196abac9a04bb19c4c04683f9c27299361f5b40 4532 Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEVS4RaGS7kJO5Jfj6ZtHcLLi+FAoFAmsYcdwACgkQZtHcLLi+
-FAph5g/+LPUfbHUK/mwYo6Yg/XNgeq5QIH2crODfUCUbEAP/Sv6E7+pVlFXQbMNZ
-1wpJWPmtJ6zbKaNjbisjyOA8vmH3p1qr3mZDWYpiRqqVulnd17LV2HMPdAVEc111
-J/5c/kp6fNPhfT5ydpjVgqJJRYb+OLy0pv3R0rKLJbbaPWXvQJoZ69PNoVWBOHES
-RivqWgDuqSyDr4eFhsBeUT0+6dBlOW7UtCBdxSkyHhAqyBE+jxILUD8+ny0vz3oK
-32htlb2T3ySZWKiHVdbwFk39lkNw0T9uzCQFPl59YRMao8mvld1pq0CN07qv6GXa
-BHa98UbazZjc84JzAD5Y3QQhJTWZpXvMTu4oM+qbaIlJ/mqkJvTyjZlkL/94VIWk
-yMTIbaYdTzCuLYmEzRsHzt9UFVbDOWA+VUDh2j+tKX2Ysgyh/1F8cmm3GW1oSq4M
-g6Xcp5ilImfJn9+XIQxmzk3NfU8IJwfEDwzp5WIdWqPTZfY/q50OhDWvudPwn84L
-xqTFCb3qITUnUBxuTVeqtjEhlAfSqudV/BD6UaU3GuPqOwc1XO2F6IcTguzK5tyw
-naj2tJdj55g/Gu/Iyh6yFDFveQ3I4h8TAyH0oCtN9IDkUFw5//FfIsl8ZR3c+tx/
-hs7ZUbjHPd3wTw/TSNwsoerijMKiD94A3kdH9NefW3J2rlFHIk0=
-=ZLju
+iQIzBAEBCgAdFiEEVS4RaGS7kJO5Jfj6ZtHcLLi+FAoFAmsZDooACgkQZtHcLLi+
+FArIxg//XcfwNqrz94M1Kb/iOEKxMYs3tQW+pGQnjfsu8LC8gnpdoN3UsL89bDX9
+96zPKFDTcej42zdV2UPWZFCmVsxHr4MpTR33RS9OribnvrUeEzaY2qCH9jtQigR7
+MH/ic1QBsnKssCkAxoMnVHSsnfuOfSL2jzpl+iZJKV58A8rwnqf4sFHHKVKtBpCu
+gura6dydryW/XsgOHrV0JIrqQ2ya2Sjci1bupcKQXP401zGRZUUGRSh3eJGi+Vi1
+1cbJ/kSPAVUsdh3Ygfyv0SmE6Ph/LAyTrPkwViBdzuI0poJljXEfk9wSX0p/DGjN
+r3IU2nXDhpBoM4sNFW0cXUa+yulzW6sj7trDLkqj2SHE0d0b9QiFC6AUA7SQg+Q2
+lH7eVmhsCQCbQXl5ybh2DemSIQkDkOeVqepkJXswO+dle5RPExgfxHdCzyqm2kcK
+q0XO+EDjYK+8Lrk/CST2nrN/bBL/2KHFvJR3fpv73/yCDd558vpyPCCymkdEWy6m
+c116LGGrrMvbz1uWWLgszcQcRnyT9WyA6Y1Y+khwsM19jGSp/7OAC+csL7j/IF9B
+y+LcbTTfHELnRn9gRu+ziDgNwq5tYNsexoRSub+zQ+02T7d0sM+T3CR6pDZu2H1a
+yL6BaVmtpm1Yx02O60JEyFXoSU547yqdUpUKosmBxyhxr7Y7lak=
+=1PWz
 -----END PGP SIGNATURE-----
