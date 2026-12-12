@@ -5324,6 +5324,28 @@ Description: Kernel and modules for the OnePlus Pad 3 (erhai, SM8750)
  The postinst builds a Unified Kernel Image from vmlinuz + erhai.dtb with ukify
  and installs it into EFI/ubuntu on the ESP, where rEFInd finds it.
 
+Package: oneplus-erhai-linux-7.3
+Version: 7.3.6-sm8750-themojoman+b8
+Architecture: arm64
+Maintainer: TheMojoMan <themojoman@gmx.net>
+Depends: systemd-ukify, systemd-boot-efi, util-linux, coreutils, mount, kmod
+Recommends: oneplus-erhai-firmware
+Filename: ./oneplus-erhai-linux-7.3_7.3.6-sm8750-themojoman+b8_arm64.deb
+Size: 27832102
+MD5sum: ace459370fe026d5f1ede7e41e3d3253
+SHA1: ba95abdc3d2d668fed696178e5eed9ec7cfeceda
+SHA256: d3c45ed8a75be73ddc4a7ea9ae8ebc81455b89cf2757081593d63306d60f8627
+Section: kernel
+Priority: optional
+Description: Kernel and modules for the OnePlus Pad 3 (erhai, SM8750)
+ Mainline Linux 7.3.0 with the erhai port on top: dual-DSI 4-DSC
+ display for the XN242 panel, Adreno 830 (gen8_0_1), AudioReach speakers,
+ USB-C DisplayPort altmode and OTG host, WCN7880 Bluetooth, charging, the
+ NT36536 touchscreen, the cameras and the iris3 video codec.
+ .
+ The postinst builds a Unified Kernel Image from vmlinuz + erhai.dtb with ukify
+ and installs it into EFI/ubuntu on the ESP, where rEFInd finds it.
+
 Package: oneplus-erhai-linux-7.4
 Version: 7.4.0-rc6-sm8750-themojoman+b3
 Architecture: arm64
@@ -5335,6 +5357,28 @@ Size: 28145976
 MD5sum: 1bab51a420aa40af045b7c90c22c7bfb
 SHA1: 447e5ff14c4ba39107234349fd5e37f027b57adb
 SHA256: a37957cf1f4600bbc02ac89f057384ee36ae12b4750f3a6b0d38bad8d92f83a8
+Section: kernel
+Priority: optional
+Description: Kernel and modules for the OnePlus Pad 3 (erhai, SM8750)
+ Mainline Linux 7.4.0-rc4 with the erhai port on top: dual-DSI 4-DSC
+ display for the XN242 panel, Adreno 830 (gen8_0_1), AudioReach speakers,
+ USB-C DisplayPort altmode and OTG host, WCN7880 Bluetooth, charging, the
+ NT36536 touchscreen, the cameras and the iris3 video codec.
+ .
+ The postinst builds a Unified Kernel Image from vmlinuz + erhai.dtb with ukify
+ and installs it into EFI/ubuntu on the ESP, where rEFInd finds it.
+
+Package: oneplus-erhai-linux-7.4
+Version: 7.4.0-rc6-sm8750-themojoman+b4
+Architecture: arm64
+Maintainer: TheMojoMan <themojoman@gmx.net>
+Depends: systemd-ukify, systemd-boot-efi, util-linux, coreutils, mount, kmod
+Recommends: oneplus-erhai-firmware
+Filename: ./oneplus-erhai-linux-7.4_7.4.0-rc6-sm8750-themojoman+b4_arm64.deb
+Size: 28159022
+MD5sum: 51404283aa69d8a07f0a52caaf54d1c9
+SHA1: 39d0f79b93abb0cc01ae84311aca97d352ab6b60
+SHA256: c8600374f6c02601d64239d12696c2011babbf987b8f1685164ef72b1784b10a
 Section: kernel
 Priority: optional
 Description: Kernel and modules for the OnePlus Pad 3 (erhai, SM8750)
