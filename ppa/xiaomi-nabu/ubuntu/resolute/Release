@@ -2,15 +2,15 @@ Origin: TheMojoMan Xiaomi-nabu PPA
 Label: TheMojoMan Xiaomi-nabu PPA
 Suite: resolute
 Codename: resolute
-Date: Mon, 14 Dec 2026 10:41:56 +0000
+Date: Mon, 14 Dec 2026 11:08:48 +0000
 Architectures: arm64
 Description: Unofficial PPA for Xiaomi Pad 5 (nabu)
 MD5Sum:
  4683f72c17dabac4b409abf6fd816274 652 Packages
- b1bddb1e8bad7f72cb293741a67abf8c 471 Packages.gz
+ d984b442e897e329a0c0668b3dfa838b 471 Packages.gz
 SHA1:
  1882c1a1d224aaf59f8f51a2ae614ddc49885688 652 Packages
- 540def1e1fdedb98d7244bbdf4c3a3ea8b4717eb 471 Packages.gz
+ e6494a7c9c4f2a078e48215a7166de1616413bf9 471 Packages.gz
 SHA256:
  9f0702d976f86b52a10c6dc8e5ba7df53a6fc9fb32e56f908769ae8a1b001591 652 Packages
- b1761130a0cbce8013256ee189ff21e50651eddede58bd2edec85d64fb256528 471 Packages.gz
+ 27452416717b1c88220e014a8c39f5824813b00db9a7eb0a9af405dbe9dba3f7 471 Packages.gz

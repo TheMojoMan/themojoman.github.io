@@ -5,31 +5,31 @@ Origin: TheMojoMan Xiaomi-nabu PPA
 Label: TheMojoMan Xiaomi-nabu PPA
 Suite: resolute
 Codename: resolute
-Date: Mon, 14 Dec 2026 10:41:56 +0000
+Date: Mon, 14 Dec 2026 11:08:48 +0000
 Architectures: arm64
 Description: Unofficial PPA for Xiaomi Pad 5 (nabu)
 MD5Sum:
  4683f72c17dabac4b409abf6fd816274 652 Packages
- b1bddb1e8bad7f72cb293741a67abf8c 471 Packages.gz
+ d984b442e897e329a0c0668b3dfa838b 471 Packages.gz
 SHA1:
  1882c1a1d224aaf59f8f51a2ae614ddc49885688 652 Packages
- 540def1e1fdedb98d7244bbdf4c3a3ea8b4717eb 471 Packages.gz
+ e6494a7c9c4f2a078e48215a7166de1616413bf9 471 Packages.gz
 SHA256:
  9f0702d976f86b52a10c6dc8e5ba7df53a6fc9fb32e56f908769ae8a1b001591 652 Packages
- b1761130a0cbce8013256ee189ff21e50651eddede58bd2edec85d64fb256528 471 Packages.gz
+ 27452416717b1c88220e014a8c39f5824813b00db9a7eb0a9af405dbe9dba3f7 471 Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEVS4RaGS7kJO5Jfj6ZtHcLLi+FAoFAmsfx/QACgkQZtHcLLi+
-FApEYBAArBpAbWcujw4z8gCON+5AbedBzvXtK/XJIx4rG9LVELPEGH6bYruILNLR
-rxvPoZthH6HfrpZlrw7VxnIVQxK7cXzlHtCSWPxjK9Mmg8+dyOF2irl61nJg1rLZ
-4bj2iC41yIYcMYmx7jTClfvzzJerJKX6DHIJ/mJJXe3AkR1LedPOKx7GgDQw/7Hl
-a9MPjB9AccHCx18QAw3phRUZs8dayVyMmVz8JyJ8ONo3t6Ug5ZticZ2ADBkWdMJd
-kxonOlXUzr9c0E5ivTdz66Hvkcxe8h50NQgbGrLDu4uajiFUhI0t02D9TGLg3Xl6
-wztpcnt6ZatmjLLxjf/spuRL31KZuI+P4MENPT3jrXLuf4JIQeRH0wzZiB0s5slf
-7Xx8qL/wOZUZlMhSC1qrOEWcpZ2CQGUweC+Atyov3HgPrEQqiTANZw7fXU9OIi4h
-qk0IiYK1DxYAa53YIGhBDZu9xBgRuJ6LQdsOLVmFIngJvBaaSRM6xSjZHDPdTu2A
-iOlyZHIusR57+/RF7fKOoQCgcKSqd+y88uBom73ac1yBMcuaD0fv8OWPX1s5oOqi
-rGT/3KlWDYLeRjh32s5FzkNbPKAP5xidkVbd389IATodhovDPqnJsik7c1oFU3nb
-sN8btPHtAKk0e2ARet50okwxNmqxsInDtENfFi1RV4Smix72/ow=
-=QohW
+iQIzBAEBCgAdFiEEVS4RaGS7kJO5Jfj6ZtHcLLi+FAoFAmsfzkAACgkQZtHcLLi+
+FApM1hAAlZVR9s35UX9wddvDXejNobGfV48DlKphEkVdu5ZkKNUdYeKzuU3xVN+l
+UNV7/xenrlDyqbTWBHHjxuTQrGHhmecIt3K0XDKi3dJ1HtYAV4qiYq2/axuF+hTI
+UQG5+l5ZC2Iarmeczsb/GqW93wUbmxQz+kWlL0p2ilmIcBeLHZPT/cgiZ3WuRPMa
+H3ODfHyxCCc7zs9RscvIgz256emLDDq9GQXXtt0Ag4oSijmkgjGaG3E88wNV99Qc
+bLRN8hiLUggMebI8qRvHo3nn5C1H3cq1bWcigodVSYiv9MyxVd23kpQ3g8gK3FFc
+DDUkroXo9tgOv9M8Va1xsi9YZwSt1CHkf66BEjHIZ7bqAfjHpOanfwbpxixYCO8j
+jeZIudosPPSbwd/l6dq2cZ5Lvf3lGTb0S3x/mJpVUqfeliYjXgVCZPbKANSFFcT+
+nvYNHlg1ytuV8lpeNe/w/rOuCzXxVbdjiXukpIAPdnmaRjPMq5/Ti2+eDbyleKS7
+L8mCd4XCaRB7Bl50QvMAQc9bhRrSTjelWpW3f37+uWPv+GetJYROQEEmAeipJVzs
+If8t2KFSqRaoExvLbBDiyI2NgMiUCwmIxb4sLmhXz2ps0A0EaiYZEqZB5/i4EsX1
+iuLmD3LSbhSm/zeavSXYLul1uMkiBy+3+Wx7KZkZEcjcwzVZqZ8=
+=fe93
 -----END PGP SIGNATURE-----
