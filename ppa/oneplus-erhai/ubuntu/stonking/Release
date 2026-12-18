@@ -2,15 +2,15 @@ Origin: TheMojoMan OnePlus Pad 3 (erhai) PPA
 Label: TheMojoMan OnePlus Pad 3 (erhai) PPA
 Suite: stonking
 Codename: stonking
-Date: Wed, 16 Dec 2026 17:31:05 +0000
+Date: Fri, 18 Dec 2026 09:16:26 +0000
 Architectures: arm64
 Description: Unofficial PPA for OnePlus Pad 3 (erhai)
 MD5Sum:
  a29365c35e73260710a0ed884a49b8a3 17225 Packages
- a6fec21fae6864058ff9b44f7be82d2a 4532 Packages.gz
+ 48206afb3ba64b1d613b7c43604ba8e9 4532 Packages.gz
 SHA1:
  dfe86e77847916b21ea01cb5f39c80b7ab7a0f09 17225 Packages
- 0199dde4029e927c0bda148f97553a31bfde28f5 4532 Packages.gz
+ af797e3e9a937ed9493948248a5b81c3dfbd873d 4532 Packages.gz
 SHA256:
  49702a7114e195f75f1d2b46c6ce9c2c52adcf8d63c0af2e3804c2a5b2915783 17225 Packages
- 8a77b158bc45aaefaf98a06c919610e7b2fa2b9dab7e6104ca661b343b6999f9 4532 Packages.gz
+ 8d41a80eb004e3591c056e3407bb5a461a42575cf8704f88d480b070e52b5af3 4532 Packages.gz

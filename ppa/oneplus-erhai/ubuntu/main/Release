@@ -2,15 +2,15 @@ Origin: TheMojoMan OnePlus Pad 3 (erhai) PPA
 Label: TheMojoMan OnePlus Pad 3 (erhai) PPA
 Suite: main
 Codename: main
-Date: Wed, 16 Dec 2026 17:31:03 +0000
+Date: Fri, 18 Dec 2026 09:16:25 +0000
 Architectures: arm64
 Description: Unofficial PPA for OnePlus Pad 3 (erhai)
 MD5Sum:
- c5b0d1f64f7407a689f2d7e32e477e54 509175 Packages
- 0df6f94afacd7dcffb7048b2d5215024 159249 Packages.gz
+ 3c0220fc0b6a379cfbb2f9df291ff174 547315 Packages
+ 7ea0a278e9984a37544fd7a1bfed2ff8 174370 Packages.gz
 SHA1:
- 7bb9763b2080c29cc3fda5c95378a4f5ebe557f2 509175 Packages
- 533b96921310c01192776ffa92c9f7548ffb4355 159249 Packages.gz
+ c5c8f40f3e1ccbf25c6cfe9511428632cee14265 547315 Packages
+ 2f1c751ff6e5c0440b32586dc8a4139cab9c0e78 174370 Packages.gz
 SHA256:
- e5dec4a03fc88d8c9c961474e7417239d71e35941d575ae650f4e9eec1d510f1 509175 Packages
- e72695d832195c6fa4a79c0a8c9aa61f3080036ee88aaab70c9a829cf72a0faa 159249 Packages.gz
+ 802429ec68168008429bfe00ab7d34bc7ce5627d29bcfeeb4529c56c9f02cb48 547315 Packages
+ 13b45d5088ecf3f04a4e56bcf63cab8e110627751a64f91580d8d1af1939b65e 174370 Packages.gz
